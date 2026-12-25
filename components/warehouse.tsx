@@ -1,11 +1,12 @@
 import Image from "next/image";
 import type { Content } from "@/lib/content";
 import { map } from "@/lib/map";
+import type { ServicePage } from "@/lib/pages";
 import { Icon } from "./icons";
 import { RequestLink } from "./request-context";
-import { Title } from "./title";
+import { SectionHead } from "./title";
 
-export function Warehouse({ t }: { t: Content }) {
+export function Warehouse({ t, page }: { t: Content; page?: ServicePage }) {
   const { warehouse } = t.services;
   const { countries, others, route } = t.warehouse;
   const [china, kazakhstan] = countries;
@@ -19,18 +20,15 @@ export function Warehouse({ t }: { t: Content }) {
   ];
 
   return (
-    <section id={warehouse.id} className="bg-sand">
+    <section id={warehouse.id} className={page ? "" : "bg-sand"}>
       <div className="shell py-14 sm:py-20 lg:py-28">
-        <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
-          <Title text={warehouse.title} />
-          <p className="max-w-[35rem] text-lg leading-relaxed text-pretty text-ink/80">{warehouse.description}</p>
-        </div>
+        <SectionHead t={t} id="warehouse" page={page} />
 
         <div className="mt-9 grid gap-3 lg:mt-14 lg:grid-cols-2 lg:gap-4">
           <div className="relative aspect-4/3 overflow-hidden bg-ink lg:aspect-auto">
             <Image
-              src="/images/warehouse"
-              alt={t.alts.warehouse}
+              src={page ? "/images/handling" : "/images/warehouse"}
+              alt={page ? "" : t.alts.warehouse}
               fill
               sizes="(min-width: 1024px) 60vw, 110vw"
               className="drift object-cover"
@@ -71,7 +69,7 @@ export function Warehouse({ t }: { t: Content }) {
           </figure>
 
           {countries.map((c) => (
-            <div key={c.title} className="bg-white p-6 sm:p-8">
+            <div key={c.title} className={`p-6 sm:p-8 ${page ? "bg-sand" : "bg-white"}`}>
               <h3 className="display text-3xl leading-none sm:text-4xl">{c.title}</h3>
               <ul className="mt-6 grid gap-3">
                 {c.points.map((p) => (

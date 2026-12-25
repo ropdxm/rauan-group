@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Content } from "@/lib/content";
+import type { ServicePage } from "@/lib/pages";
 import { RequestLink } from "./request-context";
-import { Title } from "./title";
+import { SectionHead } from "./title";
 
 /** A list of customs services. On wide screens the chosen one opens beside the list, on phones under its name. */
-export function Customs({ t }: { t: Content }) {
+export function Customs({ t, page }: { t: Content; page?: ServicePage }) {
   const { customs } = t.services;
   const [open, setOpen] = useState(0);
   const part = t.customsParts[open];
@@ -15,10 +16,7 @@ export function Customs({ t }: { t: Content }) {
   return (
     <section id={customs.id} className="bg-ink text-white">
       <div className="shell py-14 sm:py-20 lg:py-28">
-        <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
-          <Title text={customs.title} onDark />
-          <p className="max-w-[35rem] text-lg leading-relaxed text-pretty text-white/90">{customs.description}</p>
-        </div>
+        <SectionHead t={t} id="customs" page={page} onDark />
 
         <div className="mt-9 grid gap-4 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <ul className="flex flex-col border border-white/15 bg-navy">

@@ -1,17 +1,15 @@
 import Image from "next/image";
 import type { Content } from "@/lib/content";
+import type { ServicePage } from "@/lib/pages";
 import { RequestLink } from "./request-context";
-import { Title } from "./title";
+import { SectionHead } from "./title";
 
-export function Logistics({ t }: { t: Content }) {
+export function Logistics({ t, page }: { t: Content; page?: ServicePage }) {
   const { logistics } = t.services;
 
   return (
     <section id={logistics.id} className="shell py-14 sm:py-20 lg:py-28">
-      <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
-        <Title text={logistics.title} />
-        <p className="max-w-[35rem] text-lg leading-relaxed text-pretty text-ink/80">{logistics.description}</p>
-      </div>
+      <SectionHead t={t} id="logistics" page={page} />
 
       <div className="mt-9 lg:mt-14">
         <div className="aspect-4/3 overflow-hidden bg-ink sm:aspect-21/9">
@@ -43,7 +41,8 @@ export function Logistics({ t }: { t: Content }) {
           <li key={c.title} className="flex flex-col bg-sand">
             <div className="relative aspect-16/10 overflow-hidden bg-ink">
               <Image
-                src={`/images/${c.image}`}
+                // The page of the service shows the sunset at its top.
+                src={`/images/${page && c.image === "sunset" ? "haul" : c.image}`}
                 alt=""
                 fill
                 sizes="(min-width: 1280px) 35vw, (min-width: 640px) 55vw, 110vw"

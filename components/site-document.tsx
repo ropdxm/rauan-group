@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Commissioner, Montserrat, Piazzolla } from "next/font/google";
 import { company } from "@/lib/company";
-import type { Content } from "@/lib/content";
+import type { Content, ServiceId } from "@/lib/content";
+import { pages } from "@/lib/pages";
+import { pathTo } from "@/lib/routes";
 import "@/app/globals.css";
 
 const commissioner = Commissioner({
@@ -24,15 +26,29 @@ const montserrat = Montserrat({
   subsets: ["latin"],
 });
 
-export function siteMetadata({ lang, meta }: Content): Metadata {
+/** Title, description and addresses for search engines, and the card shown when a link is shared. */
+export function siteMetadata(t: Content, service?: ServiceId): Metadata {
+  const { title, description } = service ? pages[t.lang][service].meta : t.meta;
+  const url = pathTo(t.lang, service);
+
   return {
     metadataBase: new URL(company.url),
-    ...meta,
+    title,
+    description,
     alternates: {
-      canonical: lang === "ru" ? "/" : "/kz",
-      languages: { ru: "/", kk: "/kz", "x-default": "/" },
+      canonical: url,
+      languages: { ru: pathTo("ru", service), kk: pathTo("kk", service), "x-default": pathTo("ru", service) },
     },
-    openGraph: { ...meta, locale: lang === "ru" ? "ru_KZ" : "kk_KZ", type: "website" },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: company.name,
+      locale: t.lang === "ru" ? "ru_KZ" : "kk_KZ",
+      type: "website",
+      images: [{ url: `/og/${service ?? "home"}.jpg`, width: 1200, height: 630, alt: t.alts[service ?? "hero"] }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 

@@ -6,8 +6,8 @@ import type { Content, ServiceId } from "@/lib/content";
 
 type Values = Record<string, string>;
 
-function useRequestState(t: Content) {
-  const [selected, select] = useState<ServiceId>("bitumen");
+function useRequestState(t: Content, start: ServiceId) {
+  const [selected, select] = useState(start);
   // Shared ids ("to", "volume") keep their value when the direction changes.
   const [values, setValues] = useState<Values>({});
   const service = t.services[selected];
@@ -44,9 +44,9 @@ function useRequestState(t: Content) {
 
 const RequestContext = createContext<ReturnType<typeof useRequestState> | null>(null);
 
-/** One request for the whole page: the hero card, the buttons in the sections and the form all fill it in. */
-export function RequestProvider({ t, children }: { t: Content; children: React.ReactNode }) {
-  return <RequestContext value={useRequestState(t)}>{children}</RequestContext>;
+/** One request for the whole page: the hero card, the buttons in the sections and the form all fill it in. `start` is the service chosen at first. */
+export function RequestProvider({ t, start = "bitumen", children }: { t: Content; start?: ServiceId; children: React.ReactNode }) {
+  return <RequestContext value={useRequestState(t, start)}>{children}</RequestContext>;
 }
 
 export function useRequest() {

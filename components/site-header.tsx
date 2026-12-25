@@ -1,11 +1,12 @@
 import { company } from "@/lib/company";
-import type { Content } from "@/lib/content";
+import type { Content, ServiceId } from "@/lib/content";
+import { linkTo, pathTo } from "@/lib/routes";
 import { LanguageSwitch } from "./language-switch";
 import { Logo } from "./logo";
 import { Menu } from "./menu";
 
 /** A bar that stays on top on phones and tablets. On wide screens: contacts above, menu below, over the hero picture. */
-export function SiteHeader({ t }: { t: Content }) {
+export function SiteHeader({ t, current }: { t: Content; current?: ServiceId }) {
   return (
     <header className="sticky top-0 z-30 bg-ink text-white lg:absolute lg:inset-x-0 lg:bg-transparent short:static">
       <div className="hidden border-b border-white/20 lg:block">
@@ -22,25 +23,30 @@ export function SiteHeader({ t }: { t: Content }) {
         </div>
       </div>
       <div className="shell flex h-16 items-center justify-between gap-2 sm:gap-6 lg:h-24">
-        <a href="#main" className="py-1.5 whitespace-nowrap lg:py-0">
+        <a href={pathTo(t.lang)} className="py-1.5 whitespace-nowrap lg:py-0">
           <Logo className="text-[1.2rem] sm:text-[1.35rem] lg:text-[1.6rem]" />
         </a>
         <nav aria-label={t.nav.label} className="hidden gap-5 lg:flex xl:gap-9 xl:text-lg">
           {t.nav.links.map((n) => (
-            <a key={n.href} href={n.href} className="link-quiet py-2">
+            <a
+              key={n.to}
+              href={linkTo(t.lang, n.to)}
+              aria-current={n.to === current ? "page" : undefined}
+              className="link-quiet py-2 aria-[current=page]:text-gold"
+            >
               {n.label}
             </a>
           ))}
         </nav>
         <div className="-mr-2.5 flex items-center gap-1.5 sm:gap-4 lg:mr-0">
-          <LanguageSwitch t={t} />
+          <LanguageSwitch t={t} current={current} />
           <a href={company.phones[0].href} className="link-quiet hidden py-2.5 whitespace-nowrap sm:inline lg:hidden">
             {company.phones[0].label}
           </a>
           <a href="#request" className="hidden h-10 items-center bg-gold px-5 font-semibold whitespace-nowrap text-ink transition-colors duration-300 hover:bg-[#f3d3a0] lg:flex">
             {t.nav.request}
           </a>
-          <Menu t={t} />
+          <Menu t={t} current={current} />
         </div>
       </div>
     </header>

@@ -1,18 +1,19 @@
-import type { Content } from "@/lib/content";
+import type { Content, ServiceId } from "@/lib/content";
+import { pathTo } from "@/lib/routes";
 
 const languages = [
-  { lang: "kk", href: "/kz", code: "KZ", name: "Қазақша" },
-  { lang: "ru", href: "/", code: "RU", name: "Русский" },
-];
+  { lang: "kk", code: "KZ", name: "Қазақша" },
+  { lang: "ru", code: "RU", name: "Русский" },
+] as const;
 
-/** Plain links: each language has its own root layout, so switching always loads a new page. */
-export function LanguageSwitch({ t }: { t: Content }) {
+/** The same page in the other language. Plain links: each language has its own root layout, so switching always loads a new page. */
+export function LanguageSwitch({ t, current }: { t: Content; current?: ServiceId }) {
   return (
     <nav aria-label={t.nav.language} className="flex border border-white/45">
       {languages.map((l) => (
         <a
           key={l.lang}
-          href={l.href}
+          href={pathTo(l.lang, current)}
           lang={l.lang}
           hrefLang={l.lang}
           aria-label={l.name}

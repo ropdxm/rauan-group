@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { company } from "@/lib/company";
 import { serviceIds, type Content } from "@/lib/content";
+import { OfficeLink, TikTokLink } from "./contact-links";
 import { useRequest } from "./request-context";
 
 export function RequestForm({ t }: { t: Content }) {
@@ -21,9 +22,9 @@ export function RequestForm({ t }: { t: Content }) {
 
   return (
     <section id="request" aria-labelledby="request-title" className="grid lg:grid-cols-2">
-      <div className="relative isolate flex min-h-[35rem] overflow-hidden bg-ink text-white sm:min-h-[36rem] short:min-h-[24rem]">
+      <div className="relative isolate flex min-h-[39rem] overflow-hidden bg-ink text-white sm:min-h-[36rem] short:min-h-[24rem]">
         {/* On phones the picture ends higher, so the truck stands above the numbers. */}
-        <div className="absolute inset-x-0 top-0 bottom-36 -z-20 sm:bottom-0">
+        <div className="absolute inset-x-0 top-0 bottom-52 -z-20 sm:bottom-0">
           <Image
             src="/images/truck-front"
             alt={t.alts.request}
@@ -32,16 +33,20 @@ export function RequestForm({ t }: { t: Content }) {
             className="object-cover object-[60%_100%] sm:object-[60%_60%]"
           />
         </div>
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-ink from-53% to-transparent sm:from-ink/95 sm:from-0%" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-ink from-68% to-transparent sm:from-ink/95 sm:from-0%" />
         <address className="mt-auto ml-auto flex w-full flex-col items-start px-5 pt-10 pb-7 sm:py-10 lg:gap-1 text-lg not-italic sm:px-8 lg:max-w-[42rem] lg:px-12 lg:py-16">
           {company.phones.map((p) => (
             <a key={p.href} href={p.href} className="display link-quiet tracking-normal [word-spacing:0.08em] py-1 text-4xl leading-tight sm:text-5xl lg:py-0">
               {p.label}
             </a>
           ))}
-          <a href={`mailto:${company.email}`} className="link-quiet mt-1 py-2 lg:mt-3 lg:py-0">
-            {company.email}
-          </a>
+          <div className="mt-1 flex flex-wrap items-center gap-x-7 lg:mt-3">
+            <a href={`mailto:${company.email}`} className="link-quiet py-2 lg:py-0">
+              {company.email}
+            </a>
+            <TikTokLink className="py-2 lg:py-0" />
+          </div>
+          <OfficeLink t={t} className="-ml-0.5 py-2 lg:mt-2 lg:py-0" />
         </address>
       </div>
 

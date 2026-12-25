@@ -9,5 +9,11 @@ export const company = {
   phones: phones.map((label) => ({ label, href: `tel:+${digits(label)}` })),
   whatsapp: digits(phones[0]),
   email: "rauanru@mail.ru",
+  /** The company on the 2GIS map. The address itself is `place` in lib/content.ts. */
+  map: {
+    ru: "https://2gis.kz/shymkent/firm/70000001104026215",
+    kk: "https://2gis.kz/kk/shymkent/firm/70000001104026215",
+  },
+  tiktok: "https://www.tiktok.com/@rauan_ru",
   url: "https://rauan-group.vercel.app",
 };

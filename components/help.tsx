@@ -1,5 +1,5 @@
 import { company } from "@/lib/company";
-import type { Content } from "@/lib/content";
+import type { Content, Item } from "@/lib/content";
 import { Icon } from "./icons";
 import { Question } from "./question";
 import { Title } from "./title";
@@ -35,7 +35,7 @@ export function Process({ t }: { t: Content }) {
   );
 }
 
-export function Faq({ t }: { t: Content }) {
+export function Faq({ t, items = t.faq.items }: { t: Content; items?: Item[] }) {
   return (
     <section id="faq" className="border-t border-ink/15">
       <div className="shell grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:py-28">
@@ -54,7 +54,7 @@ export function Faq({ t }: { t: Content }) {
           </div>
         </div>
         <div className="border-t-2 border-ink">
-          {t.faq.items.map((q, i) => (
+          {items.map((q, i) => (
             <Question key={q.title} item={q} startOpen={i === 0} />
           ))}
         </div>

@@ -9,11 +9,13 @@ import { RequestProvider } from "./request-context";
 import { RequestForm } from "./request-form";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { HomeData } from "./structured-data";
 import { Warehouse } from "./warehouse";
 
 export function Landing({ t }: { t: Content }) {
   return (
     <>
+      <HomeData t={t} />
       <SiteHeader t={t} />
       <main id="main">
         <RequestProvider t={t}>

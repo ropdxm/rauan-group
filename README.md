@@ -7,13 +7,25 @@ npm run dev      # http://localhost:3000
 npm run build    # static files in ./out
 ```
 
-The Russian page is `/`, the Kazakh page is `/kz`.
+Russian pages start at `/`, Kazakh pages at `/kz/`. Each language has a home page and six service pages: `/bitum/`, `/polietilen/`, `/selhozprodukciya/`, `/logistika/`, `/tamozhnya/`, `/sklady/`.
 
-- `lib/company.ts`: phones, WhatsApp, email. The first phone receives the WhatsApp requests.
-- `lib/content.ts`: every text in Russian (`ru`) and Kazakh (`kz`). Change both together.
-- `components/landing.tsx`: the order of the sections.
+- `lib/company.ts`: phones, WhatsApp, email, the 2GIS and TikTok links. The first phone receives the WhatsApp requests. The office address is `place` in `lib/content.ts`.
+- `lib/content.ts`: the texts of the home page, menu, forms and footer in Russian (`ru`) and Kazakh (`kz`). Change both together.
+- `lib/pages.ts`: the texts of the service pages, their search titles and descriptions, in both languages.
+- `lib/routes.ts`: the address of each service page.
+- `components/landing.tsx`, `components/service-page.tsx`: the order of the sections.
 - `components/request-context.tsx`: the request itself. The card in the hero, every "В заявку" button and the form at the bottom all fill the same one.
 - `lib/map.ts`: the dotted map of the five countries, written by `node scripts/map.mjs`.
+
+## Search engines and hosting
+
+The build writes `sitemap.xml`, `robots.txt`, `404.html`, the language pairs and the company data for Google and Yandex. All of them take the site's address from `url` in `lib/company.ts`. Change that one line when the domain is bought.
+
+Do not change the address of a page once search engines know it. If it must change, redirect the old one.
+
+Pages are folders with an `index.html`, so `out` works on any web hosting. A `.kz` domain must be served from a server in Kazakhstan with an SSL certificate (order 38/НҚ of 13 March 2018, point 16), and Vercel has none there.
+
+`public/og` holds the pictures shown when a link is shared. `node scripts/og.mjs` makes them from `public/images`.
 
 The design before the competitor-based layout is saved under the git tag `design-1-piazzolla`.
 

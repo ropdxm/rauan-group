@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { serviceIds, type Content, type ServiceId } from "@/lib/content";
+import { pathTo } from "@/lib/routes";
 import { Title } from "./title";
 
 const images: Record<ServiceId, string> = {
@@ -11,7 +12,7 @@ const images: Record<ServiceId, string> = {
   warehouse: "warehouse",
 };
 
-/** All six services as cards, each with a picture and a link to its section. */
+/** All six services as cards, each with a picture and a link to its page. */
 export function Overview({ t }: { t: Content }) {
   return (
     <section id="services" className="bg-ink text-white">
@@ -21,7 +22,7 @@ export function Overview({ t }: { t: Content }) {
           {serviceIds.map((id) => (
             <li key={id}>
               <a
-                href={`#${id}`}
+                href={pathTo(t.lang, id)}
                 className="group flex h-full min-h-36 border border-white/15 bg-navy transition-colors duration-300 hover:border-gold focus-visible:outline-gold sm:min-h-52"
               >
                 <span className="relative w-28 shrink-0 overflow-hidden max-[359px]:w-24 sm:w-[38%]">
