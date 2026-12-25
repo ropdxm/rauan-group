@@ -1,39 +1,50 @@
 import Image from "next/image";
-import type { Content } from "@/lib/content";
+import { serviceIds, type Content, type ServiceId } from "@/lib/content";
+import { Title } from "./title";
 
-/** The four lines of business as pictures. In the wide row the one under the pointer opens wider. */
+const images: Record<ServiceId, string> = {
+  bitumen: "bitumen-close",
+  polyethylene: "polyethylene",
+  agro: "wheat",
+  logistics: "truck-front",
+  customs: "customs-post",
+  warehouse: "warehouse",
+};
+
+/** All six services as cards, each with a picture and a link to its section. */
 export function Overview({ t }: { t: Content }) {
   return (
-    <section aria-label={t.overview.label} className="shell py-14 sm:py-24 lg:py-28 short:py-12">
-      <ul className="grid gap-2 sm:grid-cols-2 xl:flex xl:h-[40rem]">
-        {t.overview.items.map((item) => (
-          <li
-            key={item.image}
-            className="relative isolate flex min-h-[18rem] min-w-0 flex-1 overflow-hidden bg-ink text-white transition-[flex-grow] duration-700 ease-out sm:min-h-[23rem] lg:min-h-[27rem] xl:min-h-0 xl:hover:grow-[1.4] short:min-h-[17rem]"
-          >
-            <Image
-              src={`/images/${item.image}`}
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 80vw, (min-width: 640px) 70vw, 130vw"
-              className="-z-10 object-cover"
-            />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/60 via-45% to-transparent to-85%" />
-            <div className="mt-auto w-full p-6 pb-4 sm:p-8 xl:p-6 short:p-5">
-              <h2 className="display text-[9vw] leading-none sm:text-[min(4.5vw,3.2rem)] xl:text-[min(2.4vw,2.05rem)]">{item.title}</h2>
-              <ul className="mt-3 flex flex-row flex-wrap items-start gap-x-8 text-lg lg:mt-5 lg:gap-y-2 short:gap-x-5">
-                {item.links.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} className="link inline-block py-2 lg:py-1">
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <section id="services" className="bg-ink text-white">
+      <div className="shell py-14 sm:py-20 lg:py-28">
+        <Title text={t.overview.title} onDark className="max-w-[12em]" />
+        <ul className="mt-9 grid gap-3 md:grid-cols-2 lg:mt-14 lg:gap-4">
+          {serviceIds.map((id) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="group flex h-full min-h-36 border border-white/15 bg-navy transition-colors duration-300 hover:border-gold focus-visible:outline-gold sm:min-h-52"
+              >
+                <span className="relative w-28 shrink-0 overflow-hidden max-[359px]:w-24 sm:w-[38%]">
+                  <Image
+                    src={`/images/${images[id]}`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 30vw, 60vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col p-4 sm:p-6 lg:p-7">
+                  <span className="display text-[min(1.45rem,5.7vw)] leading-[1.05] tracking-[-0.02em] sm:text-3xl md:text-[min(2.6vw,1.875rem)]">{t.services[id].name}</span>
+                  <span className="mt-2 leading-snug text-pretty text-white/80 sm:mt-3 sm:text-lg">{t.services[id].summary}</span>
+                  <span className="mt-auto pt-3 font-semibold text-gold sm:text-lg">
+                    {t.overview.more} <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

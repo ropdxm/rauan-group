@@ -4,6 +4,10 @@
 @theme inline {
   --color-ink: #0b1029;
   --color-gold: #e6b872;
+  /* Cards on navy, the warm background, and gold dark enough for text on white. */
+  --color-navy: #151c3f;
+  --color-sand: #f5f0e6;
+  --color-bronze: #99601f;
   --font-brand: var(--font-montserrat), "Arial", sans-serif;
   --font-display: var(--font-piazzolla), "Georgia", serif;
   --font-sans: var(--font-commissioner), "Arial", sans-serif;
@@ -62,7 +66,7 @@
   }
 
   .heading {
-    @apply display text-[min(5rem,11vw)] leading-[0.98] lg:text-[min(5.7vw,4.9rem)];
+    @apply display text-[min(3.6rem,9.4vw)] leading-none lg:text-[min(4.6vw,4rem)];
   }
 
   .btn {
@@ -73,8 +77,17 @@
     @apply bg-gold text-ink hover:bg-[#f3d3a0];
   }
 
-  .btn-outline {
-    @apply border border-ink hover:bg-ink hover:text-white;
+  /* The button at the end of a table row. */
+  .btn-small {
+    @apply inline-flex min-h-11 items-center justify-center border border-ink px-4 text-center leading-tight font-semibold transition-colors duration-300 hover:bg-gold sm:px-5;
+  }
+
+  .link-arrow {
+    @apply mt-auto inline-flex min-h-11 items-center self-start font-semibold text-gold underline-offset-[0.35em] after:ml-2 after:content-["→"] hover:underline;
+  }
+
+  .tile {
+    @apply flex min-h-20 flex-col items-center justify-center gap-1.5 bg-white px-1 text-[0.95rem] leading-tight font-medium transition-colors duration-300 hover:bg-sand has-checked:bg-ink has-checked:text-white has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink;
   }
 
   .icon-btn {
@@ -102,7 +115,133 @@
   }
 
   .input {
-    @apply block h-12 w-full border-b border-ink/45 bg-transparent text-lg transition-colors xl:text-xl placeholder:text-ink/55 hover:border-ink focus-visible:border-ink focus-visible:shadow-[0_2px_0_#e6b872] focus-visible:outline-none;
+    @apply block h-12 w-full border-b border-ink/45 bg-transparent text-lg transition-colors lg:max-xl:text-base xl:text-xl placeholder:text-ink/55 hover:border-ink focus-visible:border-ink focus-visible:shadow-[0_2px_0_#e6b872] focus-visible:outline-none;
+  }
+}
+
+/* A question: the answer unfolds and its text settles in, the plus turns into a minus,
+   and a gold line is drawn under the open one. Closing is a little quicker. */
+.question {
+  --t: 0.42s;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  &[data-open] {
+    --t: 0.6s;
+    --ease: cubic-bezier(0.35, 0, 0.1, 1);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--color-gold);
+    scale: 0 1;
+    transform-origin: left;
+  }
+
+  .sign {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(50% - 1px) 0.7rem;
+      height: 2px;
+      background: currentColor;
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+  }
+
+  button:hover .sign {
+    border-color: var(--color-gold);
+  }
+
+  .answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+
+    > div {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    p {
+      opacity: 0;
+      translate: 0 -0.9rem;
+    }
+  }
+
+  &[data-open] {
+    &::after {
+      scale: 1 1;
+    }
+
+    .sign {
+      border-color: var(--color-gold);
+      background: var(--color-gold);
+
+      &::before {
+        rotate: 180deg;
+      }
+
+      &::after {
+        rotate: 180deg;
+      }
+    }
+
+    .answer {
+      grid-template-rows: 1fr;
+      visibility: visible;
+
+      p {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      transition: scale var(--t) var(--ease);
+    }
+
+    .sign,
+    .sign::before,
+    .sign::after {
+      transition:
+        rotate var(--t) var(--ease),
+        background-color var(--t),
+        border-color var(--t);
+    }
+
+    .answer {
+      transition:
+        grid-template-rows var(--t) var(--ease),
+        visibility var(--t);
+
+      p {
+        transition:
+          opacity 0.18s,
+          translate var(--t) var(--ease);
+      }
+    }
+
+    &[data-open] .answer p {
+      transition:
+        opacity 0.4s 0.18s,
+        translate var(--t) var(--ease) 0.06s;
+    }
   }
 }
 
@@ -113,6 +252,25 @@
       animation: drift linear both;
       animation-timeline: view();
     }
+  }
+}
+
+/* Russia and China run past the edges of the map, so it fades out there. */
+.map {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 84%, transparent), linear-gradient(transparent, #000 14%);
+  mask-composite: intersect;
+}
+
+/* The cargo moves along the route on the map. */
+@media (prefers-reduced-motion: no-preference) {
+  .route {
+    animation: route 1.4s linear infinite;
+  }
+}
+
+@keyframes route {
+  to {
+    stroke-dashoffset: -12;
   }
 }
 

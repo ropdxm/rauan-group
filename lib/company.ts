@@ -1,5 +1,5 @@
 /** Contacts shown on the page. The first phone also receives the WhatsApp requests. */
-const phones = ["+7 701 100 49 90", "+7 702 412 49 39"];
+const phones = ["+7 701 711 25 51", "+7 777 557 01 21", "+7 702 412 49 39"];
 const digits = (phone: string) => phone.replace(/\D/g, "");
 
 export const company = {
