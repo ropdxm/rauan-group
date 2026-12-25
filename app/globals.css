@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Navy, gold and evening blue, taken from the company banner. */
+@theme inline {
+  --color-ink: #0b1029;
+  --color-dusk: #213f78;
+  --color-gold: #e6b872;
+  --font-brand: var(--font-montserrat), "Arial", sans-serif;
+  --font-sans: var(--font-commissioner), "Arial", sans-serif;
+}
+
+/* Commissioner's flare axis turns the plain sans into a display face. */
+@utility display {
+  font-weight: 300;
+  font-variation-settings: "FLAR" 100;
+  letter-spacing: -0.022em;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+
+  button,
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    @apply bg-ink text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .heading {
+    @apply display text-[clamp(2.4rem,5vw,4.5rem)] leading-none;
+  }
+
+  .btn {
+    @apply inline-flex min-h-14 items-center justify-center px-8 text-center text-lg leading-tight font-medium transition-colors duration-300;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-ink hover:bg-[#f3d3a0];
+  }
+
+  .btn-outline {
+    @apply border border-white hover:bg-white hover:text-ink;
+  }
+
+  .gold-bar {
+    background: linear-gradient(90deg, #b9783f, #f2cf97 55%, #d59a58);
+  }
+
+  .link {
+    @apply underline decoration-[#c98d4b] decoration-2 underline-offset-[0.35em] hover:decoration-4;
+  }
+
+  .link-quiet {
+    @apply decoration-1 underline-offset-[0.35em] hover:underline;
+  }
+
+  .choice {
+    @apply flex min-h-14 items-center bg-dusk px-5 text-lg transition-colors duration-300 hover:bg-[#2c4d8c] has-checked:bg-gold has-checked:font-medium has-checked:text-ink has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white;
+  }
+
+  .input {
+    @apply mt-2 block h-14 w-full border border-transparent bg-white px-4 text-lg text-ink transition-colors placeholder:text-ink/60 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-gold;
+  }
+}
+
+/* Pictures settle slowly as they cross the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    scale: 1.12;
+  }
+}
