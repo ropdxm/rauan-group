@@ -1,48 +1,38 @@
-import { company } from "@/lib/company";
-import { BitumenSurface } from "./bitumen-surface";
-import { Logo } from "./logo";
+import Image from "next/image";
+import type { Content } from "@/lib/content";
 
-const nav = [
-  { href: "#directions", label: "Направления" },
-  { href: "#request", label: "Заявка" },
-  { href: "#company", label: "Реквизиты" },
-];
-
-export function Hero() {
+export function Hero({ t }: { t: Content }) {
   return (
-    <div className="relative isolate flex min-h-[max(38rem,100svh)] flex-col bg-ink text-white">
-      <BitumenSurface />
-      <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/45" />
+    <div className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col bg-ink text-white lg:min-h-[max(38rem,100svh)]">
+      {/* On an upright screen the picture takes only the top part, so the whole roller fits the width. */}
+      <div className="absolute inset-x-0 top-0 -z-10 h-[66%] lg:h-full short:h-full">
+        <Image
+          src="/images/roller"
+          alt={t.alts.hero}
+          fill
+          preload
+          sizes="(min-width: 1024px) 110vw, (orientation: landscape) 100vw, 110vh"
+          className="object-cover object-right-bottom lg:object-bottom"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent to-45% lg:from-ink/85 lg:via-ink/30 lg:via-32% lg:to-58% short:hidden" />
+        <div className="absolute inset-0 hidden bg-linear-to-r from-ink/90 via-ink/60 via-45% to-transparent to-75% short:block" />
+        <div className="absolute inset-x-0 top-0 hidden h-48 bg-linear-to-b from-ink/85 to-transparent lg:block" />
+      </div>
 
-      <header className="shell relative flex items-center justify-between gap-6 py-6 sm:py-8">
-        <a href="#main" className="whitespace-nowrap">
-          <Logo className="text-[1.35rem] sm:text-[1.7rem]" />
-        </a>
-        <nav aria-label="Основное меню" className="hidden gap-10 md:flex">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href} className="link-quiet py-2">
-              {n.label}
+      {/* The fade behind the text keeps it readable when a small screen pushes it over the picture. */}
+      <div className="mt-auto bg-linear-to-t from-ink from-55% to-transparent pt-24 pb-8 sm:pb-16 lg:bg-none lg:pt-[12.95rem] short:bg-none short:pt-6 short:pb-6">
+        <div className="shell">
+          <h1 className="display text-[min(11.7vw,6.4rem)] leading-[0.96] lg:text-[min(8.9vw,7.6rem)] short:text-[min(7vw,4rem)]">
+            {t.hero.title[0]} <span className="block text-gold">{t.hero.title[1]}</span>
+          </h1>
+          <div className="mt-5 flex flex-col gap-7 sm:mt-10 sm:gap-8 lg:flex-row lg:items-end lg:justify-between short:mt-5 short:gap-6">
+            <p className="max-w-[34rem] text-lg leading-relaxed text-pretty sm:text-xl short:max-w-[28rem] short:text-base">
+              {t.hero.text}
+            </p>
+            <a href="#request" className="btn btn-gold self-start">
+              {t.hero.action}
             </a>
-          ))}
-        </nav>
-        <a href={company.phones[0].href} className="link-quiet py-2 whitespace-nowrap">
-          <span className="sm:hidden">Позвонить</span>
-          <span className="hidden sm:inline">{company.phones[0].label}</span>
-        </a>
-      </header>
-
-      <div className="shell relative mt-auto pt-24 pb-10 sm:pb-16">
-        <h1 className="display max-w-[15ch] text-[clamp(2.6rem,6.6vw,6.5rem)] leading-[1.02] text-balance">
-          Битум и&nbsp;логистика из&nbsp;Туркестанской области
-        </h1>
-        <div className="mt-8 flex flex-col gap-8 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-[31rem] text-lg leading-relaxed text-white/85">
-            {company.name} — группа компаний. Поставляем битум, перевозим
-            и&nbsp;обрабатываем грузы, торгуем оптом.
-          </p>
-          <a href="#request" className="btn btn-gold self-start">
-            Запросить цену
-          </a>
+          </div>
         </div>
       </div>
     </div>

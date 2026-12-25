@@ -1,19 +1,19 @@
 // Path-traces the page imagery with headless Edge or Chrome on the local GPU.
-// node scripts/render/render.mjs <scene> <width> <height> <samples> <output.png>
+// node scripts/render/render.mjs <scene> <width> <height> <samples> <output.png> [exposure] [contrast 0..1]
 import { execFile } from "node:child_process";
 import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const [scene, w, h, n, output, ex = ".75"] = process.argv.slice(2);
+const [scene, w, h, n, output, ex = ".75", k = "0"] = process.argv.slice(2);
 const browser = [
   process.env.BROWSER_PATH,
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 ].find((p) => p && existsSync(p));
 const url = pathToFileURL(fileURLToPath(new URL("./scene.html", import.meta.url)));
-url.search = new URLSearchParams({ s: scene, w, h, n, ex }).toString();
+url.search = new URLSearchParams({ s: scene, w, h, n, ex, k }).toString();
 
 execFile(
   browser,

@@ -1,14 +1,14 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
-import type { ServiceId } from "@/lib/company";
+import type { ServiceId } from "@/lib/content";
 
 const ServiceContext = createContext<{
   selected: ServiceId;
   select: (id: ServiceId) => void;
 } | null>(null);
 
-/** The direction picked on the road sign is also the one the request form opens with. */
+/** The service whose button was pressed is the one the request form opens with. */
 export function ServiceProvider({ children }: { children: React.ReactNode }) {
   const [selected, select] = useState<ServiceId>("bitumen");
   return (

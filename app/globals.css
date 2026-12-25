@@ -1,24 +1,38 @@
 @import "tailwindcss";
 
-/* Navy, gold and evening blue, taken from the company banner. */
+/* Navy and gold, taken from the company banner. */
 @theme inline {
   --color-ink: #0b1029;
-  --color-dusk: #213f78;
   --color-gold: #e6b872;
   --font-brand: var(--font-montserrat), "Arial", sans-serif;
+  --font-display: var(--font-piazzolla), "Georgia", serif;
   --font-sans: var(--font-commissioner), "Arial", sans-serif;
 }
 
-/* Commissioner's flare axis turns the plain sans into a display face. */
+/* A phone turned on its side. */
+@custom-variant short (@media (max-width: 63.99rem) and (max-height: 31rem) and (orientation: landscape));
+
+/* A heavy, chiselled serif. The longest Russian and Kazakh words set the limit for every heading size. */
 @utility display {
-  font-weight: 300;
-  font-variation-settings: "FLAR" 100;
-  letter-spacing: -0.022em;
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.03em;
+  word-spacing: 0.05em;
 }
 
 @layer base {
   body {
     @apply bg-white font-sans text-ink;
+  }
+
+  /* Links to a section stop below the bar that stays on top on phones and tablets. */
+  html {
+    @apply scroll-pt-16 lg:scroll-pt-0 short:scroll-pt-0;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   button,
@@ -48,11 +62,11 @@
   }
 
   .heading {
-    @apply display text-[clamp(2.4rem,5vw,4.5rem)] leading-none;
+    @apply display text-[min(5rem,11vw)] leading-[0.98] lg:text-[min(5.7vw,4.9rem)];
   }
 
   .btn {
-    @apply inline-flex min-h-14 items-center justify-center px-8 text-center text-lg leading-tight font-medium transition-colors duration-300;
+    @apply inline-flex min-h-14 w-full items-center justify-center px-6 text-center text-lg leading-tight font-semibold transition-colors duration-300 sm:w-auto sm:px-8;
   }
 
   .btn-gold {
@@ -60,7 +74,15 @@
   }
 
   .btn-outline {
-    @apply border border-white hover:bg-white hover:text-ink;
+    @apply border border-ink hover:bg-ink hover:text-white;
+  }
+
+  .icon-btn {
+    @apply flex size-12 items-center justify-center transition-colors duration-300 hover:bg-white/15;
+  }
+
+  .menu {
+    @apply m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-ink text-white;
   }
 
   .gold-bar {
@@ -76,11 +98,11 @@
   }
 
   .choice {
-    @apply flex min-h-14 items-center bg-dusk px-5 text-lg transition-colors duration-300 hover:bg-[#2c4d8c] has-checked:bg-gold has-checked:font-medium has-checked:text-ink has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white;
+    @apply flex min-h-14 items-center bg-white px-5 py-3 text-lg leading-tight transition-colors duration-300 hover:bg-ink/5 has-checked:bg-ink has-checked:text-white has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink;
   }
 
   .input {
-    @apply mt-2 block h-14 w-full border border-transparent bg-white px-4 text-lg text-ink transition-colors placeholder:text-ink/60 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-gold;
+    @apply block h-12 w-full border-b border-ink/45 bg-transparent text-lg transition-colors xl:text-xl placeholder:text-ink/55 hover:border-ink focus-visible:border-ink focus-visible:shadow-[0_2px_0_#e6b872] focus-visible:outline-none;
   }
 }
 
