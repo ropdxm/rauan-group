@@ -1,12 +1,12 @@
 import { company } from "@/lib/company";
-import type { Content, ServiceId } from "@/lib/content";
+import type { Content, PageId } from "@/lib/content";
 import { linkTo, pathTo } from "@/lib/routes";
 import { LanguageSwitch } from "./language-switch";
 import { Logo } from "./logo";
 import { Menu } from "./menu";
 
 /** A bar that stays on top on phones and tablets. On wide screens: contacts above, menu below, over the hero picture. */
-export function SiteHeader({ t, current }: { t: Content; current?: ServiceId }) {
+export function SiteHeader({ t, current }: { t: Content; current?: PageId }) {
   return (
     <header className="sticky top-0 z-30 bg-ink text-white lg:absolute lg:inset-x-0 lg:bg-transparent short:static">
       <div className="hidden border-b border-white/20 lg:block">
@@ -30,9 +30,10 @@ export function SiteHeader({ t, current }: { t: Content; current?: ServiceId }) 
           {t.nav.links.map((n) => (
             <a
               key={n.to}
-              href={linkTo(t.lang, n.to)}
+              href={linkTo(t.lang, n.to, current)}
               aria-current={n.to === current ? "page" : undefined}
-              className="link-quiet py-2 aria-[current=page]:text-gold"
+              // Seven links do not fit below 1280px, and the questions stand on the page itself.
+              className={`link-quiet py-2 aria-[current=page]:text-gold ${n.to === "faq" ? "max-xl:hidden" : ""}`}
             >
               {n.label}
             </a>

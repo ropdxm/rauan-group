@@ -31,7 +31,8 @@ export function Hero({ t }: { t: Content }) {
               alt={t.alts.hero}
               fill
               preload
-              sizes="(min-width: 1024px) 110vw, 150vw"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 110vw, 105vw"
               className="object-cover object-[62%_50%] lg:object-[60%_70%]"
             />
             <div className="absolute inset-0 bg-linear-to-b from-ink to-transparent to-28% lg:hidden" />

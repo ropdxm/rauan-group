@@ -1,11 +1,12 @@
 import { company } from "@/lib/company";
-import { serviceIds, type Content, type ServiceId } from "@/lib/content";
+import { serviceIds, topicIds, type Content, type PageId } from "@/lib/content";
+import { pageInfo } from "@/lib/page-info";
 import { pathTo } from "@/lib/routes";
 import { OfficeLink, TikTokLink } from "./contact-links";
 import { LanguageSwitch } from "./language-switch";
 import { Logo } from "./logo";
 
-export function SiteFooter({ t, current }: { t: Content; current?: ServiceId }) {
+export function SiteFooter({ t, current }: { t: Content; current?: PageId }) {
   return (
     <footer className="bg-ink text-white">
       <div className="shell grid gap-x-12 gap-y-10 py-12 sm:grid-cols-2 sm:py-16 lg:grid-cols-[1.3fr_1fr_auto] lg:py-20">
@@ -17,17 +18,21 @@ export function SiteFooter({ t, current }: { t: Content; current?: ServiceId }) 
         <nav aria-label={t.footer.services}>
           <h2 className="text-lg font-semibold text-gold">{t.footer.services}</h2>
           <ul className="mt-2 text-lg lg:mt-4">
-            {serviceIds.map((id) => (
+            {[...serviceIds, ...topicIds].map((id) => (
               <li key={id}>
                 <a href={pathTo(t.lang, id)} className="link-quiet inline-block py-2 lg:py-1">
-                  {t.services[id].name}
+                  {pageInfo(t, id).name}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
         <div>
-          <h2 className="text-lg font-semibold text-gold">{t.footer.contacts}</h2>
+          <h2 className="text-lg font-semibold text-gold">
+            <a href={pathTo(t.lang, "contacts")} className="link-quiet inline-flex min-h-11 items-center lg:min-h-0">
+              {t.footer.contacts}
+            </a>
+          </h2>
           <address className="mt-2 flex flex-col items-start text-lg not-italic lg:mt-4">
             {company.phones.map((p) => (
               <a key={p.href} href={p.href} className="link-quiet py-2 whitespace-nowrap lg:py-1">

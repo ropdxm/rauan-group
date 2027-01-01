@@ -1,21 +1,25 @@
 import { company } from "@/lib/company";
-import type { Content, Item } from "@/lib/content";
+import type { Content, Item, Title as TitleText } from "@/lib/content";
 import { Icon } from "./icons";
 import { Question } from "./question";
 import { Title } from "./title";
 
-export function Process({ t }: { t: Content }) {
+/** Five steps in a row, joined by a line. */
+export function Process({ title, text, steps }: { title: TitleText; text?: string; steps: Item[] }) {
   return (
     <section className="shell py-14 sm:py-20 lg:py-28">
-      <Title text={t.process.title} />
+      <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
+        <Title text={title} />
+        {text && <p className="max-w-[35rem] text-lg leading-relaxed text-pretty text-ink/80">{text}</p>}
+      </div>
       <ol className="mt-9 grid lg:mt-14 lg:grid-cols-5 lg:gap-x-6">
-        {t.process.steps.map((s, i) => (
+        {steps.map((s, i) => (
           <li
             key={s.title}
             className="relative grid grid-cols-[3.25rem_1fr] gap-x-4 pb-7 last:pb-0 lg:block lg:pb-0"
           >
             {/* The line that joins the steps: down on phones, across on wide screens. */}
-            {i < t.process.steps.length - 1 && (
+            {i < steps.length - 1 && (
               <span
                 className="absolute top-13 bottom-0 left-[1.6rem] w-0.5 bg-gold lg:top-[1.6rem] lg:right-[-1.5rem] lg:bottom-auto lg:left-13 lg:h-0.5 lg:w-auto"
                 aria-hidden="true"

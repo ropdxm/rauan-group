@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import { company } from "@/lib/company";
-import type { Content, ServiceId } from "@/lib/content";
+import type { Content, PageId } from "@/lib/content";
 import { linkTo } from "@/lib/routes";
 import { Logo } from "./logo";
 
 /** The section links on screens too narrow for the row in the header. */
-export function Menu({ t, current }: { t: Content; current?: ServiceId }) {
+export function Menu({ t, current }: { t: Content; current?: PageId }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
 
@@ -39,7 +39,7 @@ export function Menu({ t, current }: { t: Content; current?: ServiceId }) {
             {t.nav.links.map((n) => (
               <a
                 key={n.to}
-                href={linkTo(t.lang, n.to)}
+                href={linkTo(t.lang, n.to, current)}
                 aria-current={n.to === current ? "page" : undefined}
                 onClick={close}
                 className="display aria-[current=page]:text-gold border-b border-white/20 py-4 text-[2.1rem] leading-tight short:py-2.5 short:text-3xl"

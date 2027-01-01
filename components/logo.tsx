@@ -1,14 +1,33 @@
 import { company } from "@/lib/company";
 
-/** Wordmark set after the office banner. Replace with the vector logo when there is one. */
-export function Logo({ className = "" }: { className?: string }) {
-  const [first, ...rest] = company.name.split(" ");
+/**
+ * Wordmark set after the office banner. Replace with the vector logo when there is one.
+ * The letters are Montserrat Bold and Regular drawn as shapes, so phones load no font for them.
+ */
+const words = {
+  rauan: { width: 4383, path: "M83 700V0H382Q528 0 609 68Q690 135 690 254Q690 332 653 388Q616 445 548 475Q480 505 386 505H173L245 434V700ZM528 700 353 446H526L703 700ZM245 452 173 376H377Q452 376 489 343Q526 311 526 254Q526 196 489 164Q452 132 377 132H173L245 55ZM856 700 1168 0H1328L1641 700H1471L1215 82H1279L1022 700ZM1012 550 1055 427H1415L1459 550ZM2155 712Q2006 712 1922 629Q1838 546 1838 392V0H2000V386Q2000 486 2041 530Q2082 574 2156 574Q2230 574 2271 530Q2312 486 2312 386V0H2472V392Q2472 546 2388 629Q2304 712 2155 712ZM2670 700 2982 0H3142L3455 700H3285L3029 82H3093L2836 700ZM2826 550 2869 427H3229L3273 550ZM3658 700V0H3792L4205 504H4140V0H4300V700H4167L3753 196H3818V700Z" },
+  group: { width: 4805, path: "M421 706Q341 706 274 680Q206 653 157 605Q107 557 79 492Q52 427 52 350Q52 273 79 208Q107 143 157 95Q207 47 274 20Q342 -6 422 -6Q502 -6 568 19Q635 44 682 95L636 142Q592 98 539 79Q486 60 425 60Q360 60 306 81Q251 103 210 143Q170 182 148 235Q125 287 125 350Q125 412 148 465Q170 518 210 557Q251 597 305 619Q360 640 424 640Q484 640 537 622Q591 604 636 561L678 617Q628 661 561 684Q494 706 421 706ZM678 617 607 608V350H678ZM1127 700V0H1389Q1522 0 1599 63Q1675 127 1675 240Q1675 314 1641 367Q1606 421 1542 449Q1478 478 1389 478H1168L1201 444V700ZM1605 700 1425 446H1505L1686 700ZM1201 450 1168 415H1387Q1492 415 1547 369Q1601 323 1601 240Q1601 156 1547 110Q1492 64 1387 64H1168L1201 29ZM2396 706Q2317 706 2249 680Q2182 653 2132 605Q2083 556 2055 492Q2028 427 2028 350Q2028 273 2055 208Q2083 144 2132 95Q2182 47 2249 20Q2316 -6 2396 -6Q2475 -6 2542 20Q2609 47 2658 95Q2708 143 2736 208Q2763 273 2763 350Q2763 427 2736 492Q2708 557 2658 605Q2609 653 2542 680Q2475 706 2396 706ZM2396 640Q2459 640 2512 619Q2566 597 2605 558Q2645 518 2667 465Q2689 413 2689 350Q2689 287 2667 235Q2645 182 2606 143Q2566 103 2512 81Q2459 60 2396 60Q2333 60 2279 81Q2225 103 2185 143Q2146 182 2124 235Q2101 287 2101 350Q2101 412 2124 465Q2146 518 2185 558Q2225 597 2279 619Q2333 640 2396 640ZM3451 706Q3317 706 3240 629Q3163 552 3163 401V0H3237V398Q3237 522 3293 581Q3349 640 3451 640Q3554 640 3610 581Q3666 522 3666 398V0H3738V401Q3738 552 3662 629Q3585 706 3451 706ZM4201 700V0H4463Q4552 0 4616 29Q4680 57 4715 111Q4749 164 4749 240Q4749 314 4715 368Q4680 421 4616 450Q4552 479 4463 479H4242L4275 444V700ZM4275 450 4242 414H4461Q4566 414 4621 369Q4675 323 4675 240Q4675 156 4621 110Q4566 64 4461 64H4242L4275 29Z" },
+};
+
+function Word({ name }: { name: keyof typeof words }) {
+  const { width, path } = words[name];
   return (
-    <span className={`font-brand inline-block uppercase ${className}`}>
-      <span className="block text-[1em] leading-none font-bold tracking-[0.13em]">{first}</span>{" "}
-      <span className="mt-[0.32em] flex items-center gap-[0.55em] text-[0.56em] leading-none tracking-[0.24em]">
-        <span className="gold-bar h-[0.16em] w-[2em]" aria-hidden="true" />
-        {rest.join(" ")}
+    <svg viewBox={`0 0 ${width} 700`} className="block h-[0.7em] shrink-0 overflow-visible fill-current" style={{ width: `${width / 1000}em` }} aria-hidden="true">
+      <path d={path} />
+    </svg>
+  );
+}
+
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <span className={`inline-block ${className}`}>
+      <span className="sr-only">{company.name}</span>
+      <span className="block pt-[0.16em] pb-[0.08em] leading-none" aria-hidden="true">
+        <Word name="rauan" />
+        <span className="mt-[0.73em] flex items-center gap-[0.55em] text-[0.56em]">
+          <span className="gold-bar h-[0.16em] w-[2em]" />
+          <Word name="group" />
+        </span>
       </span>
     </span>
   );

@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Content } from "@/lib/content";
 import type { ServicePage } from "@/lib/pages";
 import { RequestLink } from "./request-context";
-import { SectionHead } from "./title";
+import { SectionHead, TopicLinks } from "./title";
 
 export function Logistics({ t, page }: { t: Content; page?: ServicePage }) {
   const { logistics } = t.services;
@@ -56,9 +56,12 @@ export function Logistics({ t, page }: { t: Content; page?: ServicePage }) {
           </li>
         ))}
       </ul>
-      <RequestLink service="logistics" className="btn btn-gold mt-8 lg:mt-10">
-        {logistics.action}
-      </RequestLink>
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 lg:mt-10">
+        <RequestLink service="logistics" className="btn btn-gold max-sm:mb-2">
+          {logistics.action}
+        </RequestLink>
+        <TopicLinks t={t} />
+      </div>
     </section>
   );
 }

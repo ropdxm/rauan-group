@@ -1,4 +1,5 @@
-import type { Content, ServiceId, Title as TitleText } from "@/lib/content";
+import { topicIds, type Content, type ServiceId, type Title as TitleText } from "@/lib/content";
+import { pageInfo } from "@/lib/page-info";
 import type { ServicePage } from "@/lib/pages";
 import { pathTo } from "@/lib/routes";
 
@@ -18,6 +19,15 @@ export function MoreLink({ t, id, onDark = false }: { t: Content; id: ServiceId;
       {t.services[id].more}
     </a>
   );
+}
+
+/** From the logistics section to the pages about its parts. */
+export function TopicLinks({ t }: { t: Content }) {
+  return topicIds.map((id) => (
+    <a key={id} href={pathTo(t.lang, id)} className="link-arrow text-lg text-bronze">
+      {pageInfo(t, id).name}
+    </a>
+  ));
 }
 
 /** Title and text side by side. On the page of the service they come from that page. */

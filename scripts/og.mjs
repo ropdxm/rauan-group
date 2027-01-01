@@ -10,6 +10,8 @@ const pictures = {
   logistics: "sunset",
   customs: "customs",
   warehouse: "warehouse",
+  china: "handling",
+  railway: "rail",
 };
 
 await mkdir("public/og", { recursive: true });

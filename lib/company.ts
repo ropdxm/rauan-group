@@ -16,4 +16,6 @@ export const company = {
   },
   tiktok: "https://www.tiktok.com/@rauan_ru",
   url: "https://rauan-group.vercel.app",
+  /** Codes from Google Search Console and Yandex Webmaster (the "HTML tag" way). They prove that the site is ours. */
+  verification: { google: "", yandex: "" },
 };

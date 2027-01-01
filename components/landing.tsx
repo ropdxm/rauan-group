@@ -28,7 +28,7 @@ export function Landing({ t }: { t: Content }) {
             <Logistics t={t} />
             <Customs t={t} />
             <Warehouse t={t} />
-            <Process t={t} />
+            <Process {...t.process} />
             <Faq t={t} />
             <PhoneBar t={t} />
           </div>

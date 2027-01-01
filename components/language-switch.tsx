@@ -1,4 +1,4 @@
-import type { Content, ServiceId } from "@/lib/content";
+import type { Content, PageId } from "@/lib/content";
 import { pathTo } from "@/lib/routes";
 
 const languages = [
@@ -7,7 +7,7 @@ const languages = [
 ] as const;
 
 /** The same page in the other language. Plain links: each language has its own root layout, so switching always loads a new page. */
-export function LanguageSwitch({ t, current }: { t: Content; current?: ServiceId }) {
+export function LanguageSwitch({ t, current }: { t: Content; current?: PageId }) {
   return (
     <nav aria-label={t.nav.language} className="flex border border-white/45">
       {languages.map((l) => (

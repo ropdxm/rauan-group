@@ -1,5 +1,8 @@
 /** Every text on the page, in Russian and Kazakh. Both must have the same shape. */
 export type ServiceId = "bitumen" | "polyethylene" | "agro" | "logistics" | "customs" | "warehouse";
+/** Pages about one part of a service, see lib/topics.ts. */
+export type TopicId = "china" | "railway";
+export type PageId = ServiceId | TopicId | "contacts";
 
 /** `brief` is the name in the message. `unit` is added there when the buyer types only a number. */
 export type Field = { id: string; label: string; brief: string; unit?: string; placeholder: string };
@@ -34,7 +37,7 @@ export type Content = {
   nav: {
     label: string;
     language: string;
-    links: { to: ServiceId | "services" | "faq"; label: string }[];
+    links: { to: ServiceId | "services" | "faq" | "contacts"; label: string }[];
     call: string;
     /** Names of the buttons that open and close the menu on phones. */
     open: string;
@@ -63,7 +66,7 @@ export type Content = {
   warehouse: { route: string; others: { russia: string; iran: string; iraq: string }; countries: { title: string; place: string; points: string[] }[] };
   process: { title: Title; steps: Item[] };
   faq: { title: Title; text: string; items: Item[] };
-  alts: Record<ServiceId | "hero" | "request", string>;
+  alts: Record<ServiceId | TopicId | "hero" | "request", string>;
   form: {
     title: string;
     text: string;
@@ -76,20 +79,23 @@ export type Content = {
     source: string;
   };
   /** Words shared by the service pages, and the page for a wrong address. */
-  page: { home: string; path: string; others: Title; missing: { title: string; text: string } };
+  page: { home: string; path: string; others: Title; all: Title; missing: { title: string; text: string } };
   footer: { text: string; services: string; contacts: string };
   /** The office. `map` tells screen readers where the link goes. */
   place: { city: string; street: string; map: string };
+  /** The page with the contacts. */
+  contacts: { meta: { title: string; description: string }; title: Title; lead: string; phones: string; write: string; office: string; open: string };
 };
 
 export const serviceIds: ServiceId[] = ["bitumen", "polyethylene", "agro", "logistics", "customs", "warehouse"];
+export const topicIds: TopicId[] = ["china", "railway"];
 
 export const ru: Content = {
   lang: "ru",
   meta: {
     title: "Битум, перевозки, логистика и таможня в Казахстане | Rauan Group",
     description:
-      "Группа компаний в Казахстане. Продажа битума и полиэтилена, производство сельхозпродукции, перевозка грузов по Казахстану, в Китай, Россию, Иран и Ирак, брокерские услуги и таможенное оформление, склады в Китае и Казахстане.",
+      "Битум с доставкой во все города Казахстана. Полиэтилен, перевозка грузов в Китай, Россию, Иран и Ирак, таможенное оформление, склады в Китае и Казахстане.",
   },
   nav: {
     label: "Основное меню",
@@ -101,6 +107,7 @@ export const ru: Content = {
       { to: "customs", label: "Таможня" },
       { to: "warehouse", label: "Склады" },
       { to: "faq", label: "Вопросы" },
+      { to: "contacts", label: "Контакты" },
     ],
     call: "Позвонить",
     open: "Открыть меню",
@@ -129,12 +136,12 @@ export const ru: Content = {
       title: ["Битум", "для дорог и\u00a0стройки"],
       name: "Битум",
       short: "Битум",
-      summary: "Дорожный и\u00a0строительный битум с\u00a0доставкой до\u00a0объекта.",
+      summary: "Дорожный и\u00a0строительный битум. Доставка во\u00a0все города Казахстана.",
       more: "Подробнее о\u00a0битуме",
       action: "Запросить цену на\u00a0битум",
       opening: "Здравствуйте! Хочу купить битум. Подскажите, пожалуйста, цену и наличие.",
       description:
-        "Назовите марку из\u00a0проекта и\u00a0нужный объём, и\u00a0мы ответим по\u00a0наличию и\u00a0цене. Перевозку можно заказать у\u00a0нас\u00a0же.",
+        "Назовите марку из\u00a0проекта и\u00a0нужный объём, и\u00a0мы ответим по\u00a0наличию и\u00a0цене. Доставляем во\u00a0все города Казахстана.",
       fields: [
         { id: "grade", label: "Марка битума", brief: "Марка", placeholder: "Например, БНД 70/100" },
         { id: "volume", label: "Объём, тонн", brief: "Объём", unit: "т", placeholder: "Например, 25" },
@@ -308,7 +315,7 @@ export const ru: Content = {
       },
       {
         title: "Можно купить битум сразу с\u00a0доставкой?",
-        text: "Да. Мы\u00a0сами перевозим грузы, поэтому товар и\u00a0доставку можно заказать одной заявкой.",
+        text: "Да. Доставляем битум во\u00a0все города Казахстана. Товар и\u00a0перевозку можно заказать одной заявкой.",
       },
       {
         title: "Какие документы нужны для таможни?",
@@ -333,6 +340,8 @@ export const ru: Content = {
     logistics: "Тягач с синим полуприцепом Rauan Group на трассе в степи",
     customs: "Тягач Rauan Group у шлагбаума таможенного поста вечером",
     warehouse: "Склад Rauan Group: стеллажи с коробками и жёлтый погрузчик",
+    china: "Контейнерный терминал: кран поднимает красный контейнер",
+    railway: "Поезд с цистерной Rauan Group на подъездных путях",
   },
   form: {
     title: "Запросить цену",
@@ -348,10 +357,24 @@ export const ru: Content = {
     home: "Главная",
     path: "Путь по\u00a0сайту",
     others: ["Другие", "услуги"],
+    all: ["Наши", "услуги"],
     missing: { title: "Страница не\u00a0найдена", text: "Возможно, адрес написан с\u00a0ошибкой. Всё о\u00a0наших услугах есть на\u00a0главной." },
   },
   footer: { text: "Группа компаний, Казахстан", services: "Услуги", contacts: "Контакты" },
   place: { city: "Шымкент", street: "мкр.\u00a0Туран, 2040/1, 2\u00a0этаж", map: "открыть на\u00a0карте 2ГИС" },
+  contacts: {
+    meta: {
+      title: "Контакты Rauan Group: телефоны, WhatsApp, адрес офиса",
+      description:
+        "Телефоны, WhatsApp, почта, TikTok и адрес офиса Rauan Group. Битум с доставкой во все города Казахстана, грузоперевозки, таможня и склады.",
+    },
+    title: ["Наши", "контакты"],
+    lead: "Позвоните, напишите в\u00a0WhatsApp или приходите в\u00a0офис. Работаем с\u00a0клиентами по\u00a0всему Казахстану.",
+    phones: "Телефоны",
+    write: "Написать",
+    office: "Офис",
+    open: "Открыть в\u00a02ГИС",
+  },
 };
 
 export const kz: Content = {
@@ -359,7 +382,7 @@ export const kz: Content = {
   meta: {
     title: "Қазақстанда битум, тасымал, логистика, кеден | Rauan Group",
     description:
-      "Қазақстандағы компаниялар тобы. Битум мен полиэтилен сату, ауыл шаруашылығы өнімін өндіру, Қазақстан ішінде, Қытайға, Ресейге, Иранға және Иракқа жүк тасымалдау, брокерлік қызмет және кедендік рәсімдеу, Қытай мен Қазақстандағы қоймалар.",
+      "Битумды Қазақстанның барлық қаласына жеткіземіз. Полиэтилен, Қытайға, Ресейге, Иранға, Иракқа жүк тасымалы, кедендік рәсімдеу, Қытай мен Қазақстандағы қоймалар.",
   },
   nav: {
     label: "Негізгі мәзір",
@@ -371,6 +394,7 @@ export const kz: Content = {
       { to: "customs", label: "Кеден" },
       { to: "warehouse", label: "Қоймалар" },
       { to: "faq", label: "Сұрақтар" },
+      { to: "contacts", label: "Байланыс" },
     ],
     call: "Қоңырау шалу",
     open: "Мәзірді ашу",
@@ -399,12 +423,12 @@ export const kz: Content = {
       title: ["Битум", "жол мен құрылысқа"],
       name: "Битум",
       short: "Битум",
-      summary: "Жол және құрылыс битумын нысанға дейін жеткіземіз.",
+      summary: "Жол және құрылыс битумы. Қазақстанның барлық қаласына жеткіземіз.",
       more: "Битум туралы толығырақ",
       action: "Битум бағасын сұрау",
       opening: "Сәлеметсіз бе! Битум сатып алғым келеді. Бағасы мен қолда барын айтып жіберіңізші.",
       description:
-        "Жобадағы маркасын және қажетті көлемін айтыңыз, біз қолда бары мен бағасы туралы жауап береміз. Тасымалдауға да бізден тапсырыс бере аласыз.",
+        "Жобадағы маркасын және қажетті көлемін айтыңыз, біз қолда бары мен бағасы туралы жауап береміз. Қазақстанның барлық қаласына жеткіземіз.",
       fields: [
         { id: "grade", label: "Битум маркасы", brief: "Маркасы", placeholder: "Мысалы, БНД 70/100" },
         { id: "volume", label: "Көлемі, тонна", brief: "Көлемі", unit: "т", placeholder: "Мысалы, 25" },
@@ -578,7 +602,7 @@ export const kz: Content = {
       },
       {
         title: "Битумды бірден жеткізумен алуға бола ма?",
-        text: "Иә. Жүкті өзіміз тасымалдаймыз, сондықтан тауар мен жеткізуге бір өтініммен тапсырыс бере аласыз.",
+        text: "Иә. Битумды Қазақстанның барлық қаласына жеткіземіз. Тауар мен тасымалға бір өтініммен тапсырыс бере аласыз.",
       },
       {
         title: "Кеденге қандай құжаттар керек?",
@@ -603,6 +627,8 @@ export const kz: Content = {
     logistics: "Даладағы тас жолда көк жартылай тіркемесі бар Rauan Group жүк көлігі",
     customs: "Кешкі уақытта кеден бекетінің шлагбаумы алдында тұрған Rauan Group жүк көлігі",
     warehouse: "Rauan Group қоймасы: қораптар қойылған сөрелер және сары тиегіш",
+    china: "Контейнер терминалы: кран қызыл контейнерді көтеріп тұр",
+    railway: "Кірме жолда тұрған Rauan Group цистернасы бар пойыз",
   },
   form: {
     title: "Бағасын сұрау",
@@ -618,8 +644,22 @@ export const kz: Content = {
     home: "Басты бет",
     path: "Сайттағы орныңыз",
     others: ["Басқа", "қызметтер"],
+    all: ["Біздің", "қызметтер"],
     missing: { title: "Бет табылмады", text: "Мекенжай қате жазылған болуы мүмкін. Қызметтеріміз туралы бәрі басты бетте." },
   },
   footer: { text: "Компаниялар тобы, Қазақстан", services: "Қызметтер", contacts: "Байланыс" },
   place: { city: "Шымкент", street: "Тұран шағын\u00a0ауданы, 2040/1, 2-қабат", map: "2ГИС картасында ашу" },
+  contacts: {
+    meta: {
+      title: "Rauan Group байланысы: телефондар, WhatsApp, мекенжай",
+      description:
+        "Rauan Group телефондары, WhatsApp, поштасы, TikTok және кеңсе мекенжайы. Битумды Қазақстанның барлық қаласына жеткіземіз. Қоңырау шалыңыз не өтінім жіберіңіз.",
+    },
+    title: ["Бізбен", "байланыс"],
+    lead: "Қоңырау шалыңыз, WhatsApp-\u2060қа жазыңыз немесе кеңсеге келіңіз. Бүкіл Қазақстандағы клиенттермен жұмыс істейміз.",
+    phones: "Телефондар",
+    write: "Жазу",
+    office: "Кеңсе",
+    open: "2ГИС-\u2060те ашу",
+  },
 };
